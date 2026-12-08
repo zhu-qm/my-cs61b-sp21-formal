@@ -1,6 +1,8 @@
 package capers;
 
 import java.io.File;
+import java.io.IOException;
+
 import static capers.Utils.*;
 
 /** A repository for Capers 
@@ -18,7 +20,7 @@ public class CapersRepository {
     static final File CWD = new File(System.getProperty("user.dir"));
 
     /** Main metadata folder. */
-    static final File CAPERS_FOLDER = null; // TODO Hint: look at the `join`
+    static final File CAPERS_FOLDER = join(CWD, ".capers"); // TODO Hint: look at the `join`
                                             //      function in Utils
 
     /**
@@ -32,6 +34,12 @@ public class CapersRepository {
      */
     public static void setupPersistence() {
         // TODO
+        if (!CAPERS_FOLDER.exists()) {
+            CAPERS_FOLDER.mkdir();
+        }
+        if(!Dog.DOG_FOLDER.exists()) {
+            Dog.DOG_FOLDER.mkdir();
+        }
     }
 
     /**
@@ -41,6 +49,18 @@ public class CapersRepository {
      */
     public static void writeStory(String text) {
         // TODO
+        File storyfile = join(CAPERS_FOLDER, "story");
+        if (!storyfile.exists()) {
+            try {
+                storyfile.createNewFile();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        String prestory = readContentsAsString(storyfile);
+        String currstory = prestory + text + '\n';
+        writeContents(storyfile, currstory);
+        System.out.print(currstory);
     }
 
     /**
@@ -50,6 +70,9 @@ public class CapersRepository {
      */
     public static void makeDog(String name, String breed, int age) {
         // TODO
+        Dog d = new Dog(name, breed, age);
+        d.saveDog();
+        System.out.println(d.toString());
     }
 
     /**
@@ -60,5 +83,9 @@ public class CapersRepository {
      */
     public static void celebrateBirthday(String name) {
         // TODO
+     Dog d = Dog.fromFile(name);
+     d.haveBirthday();
+     System.out.println(d.toString());
+     d.saveDog();
     }
 }
