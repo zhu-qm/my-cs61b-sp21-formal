@@ -85,7 +85,6 @@ public class CapersRepository {
         // TODO
      Dog d = Dog.fromFile(name);
      d.haveBirthday();
-     System.out.println(d.toString());
      d.saveDog();
     }
 }
